@@ -30,6 +30,14 @@ For Windows:
 - {Windows-Key}-Break to open `System Properties`
 - Click `Environment Variables`
 - Under `PATH`, add `c:\dev\npm-packages;c:\dev\npm-cache`
+- Click `OK` to close
+
+To validate this worked:
+
+- Close your command prompt window
+- Open a new command prompt window
+- Type `echo %PATH%`
+- Verify that the new PATH locations to the NPM packages are included
 
 ### Update NPM Version
 
