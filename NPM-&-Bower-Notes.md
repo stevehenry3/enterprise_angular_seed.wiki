@@ -23,6 +23,14 @@ npm config ls
 npm config ls -l
 ```
 
+These locations must now be added to your PATH variable.
+
+For Windows:
+
+- {Windows-Key}-Break to open `System Properties`
+- Click `Environment Variables`
+- Under `PATH`, add `c:\dev\npm-packages;c:\dev\npm-cache`
+
 ### Update NPM Version
 
 NPM can be used to update NPM.
