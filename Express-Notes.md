@@ -53,6 +53,5 @@ app.engine('html', 'swig.renderFile');
 # Test application
 npm start
 
-# Open in browser to verify
-localhost:3000
+# Open in browser to localhost:3000
 ```
