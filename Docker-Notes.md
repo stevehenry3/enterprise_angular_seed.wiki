@@ -145,8 +145,10 @@ netstat -tlp
 sudo service docker stop
 
 # Check IP address of base VM
-# Look for `eth0` -> `inet addr`
-ifconfig -a
+# Look for the non-localhost IP
+cat /etc/hosts
+# or look for `eth0` -> `inet`
+ip a
 
 # Start docker on base VM IP address
 # -H: set network address to listen on (port 2375 is standard for docker)
@@ -159,4 +161,39 @@ export DOCKER_HOST="tcp://10.0.2.15:2375"
 
 # To bind docker to BOTH the local unix socket AND the network TCP port:
 docker -H unix:///var/run/docker.sock -H 10.0.2.15:2375 -d &
+```
+
+
+# CentOS Commands
+
+Install VIM editor:
+
+```
+# CentOS uses `yum` as a package manager, whereas Ubuntu uses `apt-get`
+yum install -y vim
+
+# Create a new file
+vim /tmp/testfile
+
+# Press `i` to insert (ie. to type characters)
+# Press `ESC` -> `:wq` -> [Enter] to exit
+```
+
+
+# Docker Commands
+
+```
+# List docker processes running
+docker ps
+
+# List all docker containers that exist
+# NOTE: will use these `Container ID` names when running `docker start`
+docker ps -a
+
+# Show actual docker container file storage
+ls -l /var/lib/docker/aufs/diff
+# Within each of these containers, can see files that were created
+
+# Start a docker container
+docker start {container_id}
 ```
