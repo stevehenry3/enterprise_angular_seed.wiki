@@ -49,7 +49,24 @@ uname -a
 apt-get update
 
 # Install Docker
-# NOTE: Ubuntu has a legacy package called `docker`, so this needed to be called `docker.io`.
+# UBUNTU: Ubuntu has a legacy package called `docker`, so this needed to be called `docker.io`.
 apt-get install -y docker.io
+# CENTOS:
+yum install -y docker
+systemctl start docker.service
 
+# Test that Docker installed and is running
+service docker status
+# Expect result `Docker start/running, process XXXX`
+
+# Check Docker server version
+docker -v
+
+# Check Docker client & server versions
+docker version
+
+# Check what containers and storage system used
+docker info
+# NOTE: uses `aufs` for Ubuntu, and `devicemapper` for CentOS
 ```
+
