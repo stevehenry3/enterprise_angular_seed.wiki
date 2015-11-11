@@ -70,3 +70,93 @@ docker info
 # NOTE: uses `aufs` for Ubuntu, and `devicemapper` for CentOS
 ```
 
+# Updating Docker
+
+Ubuntu:
+
+```
+# Update docker key
+wget -qO- https://get.docker.com/gpg | apt-key add -
+# Expect result `OK`
+
+# Add docker repo to APT sources
+echo deb http://get.docker.com/ubuntu docker main > /etc/apt/sources.list.d/docker.list
+
+# Update APT sources
+apt-get update
+
+# Get latest docker (notice new package name)
+apt-get install lxc-docker
+
+# Check docker version
+docker version
+```
+
+# Permissioning Docker
+
+Docker binds to the socket `/var/run/docker.sock`.
+
+```
+# View the docker socket binding
+ls -l /run | grep docker
+
+# Notice `docker.sock`, with permissions `srw-rw----`, where `s` indicates it is a socket.
+# Notice owned by `root`, but running under group `docker`, which we can add users to, allowing them to create and modify containers without giving them root access.
+
+# Exit the root `su` user.
+exit
+```
+
+
+```
+# Check that `docker` group exists
+cat /etc/group | grep docker
+
+# Add a user to `docker` group. In this example, using user `steve`.
+sudo gpasswd -a steve docker
+
+# Group membership is cached on logon. So, need to logoff then login again.
+logout
+
+# Try to fire up a docker container.
+# -it: make it active, and assign a TTY terminal
+# ubuntu: use ubuntu container
+# /bin/bash: startup bash process
+docker run -it ubuntu /bin/bash
+
+# Notice that the command prompt has changed:
+# steve@ubuntu1404 -> root@f8b860893936 (the final GUID is the short form name of the container ID)
+
+# Exit container
+exit
+```
+
+
+# Configure Docker to listen on Network Port
+
+```
+# Verify docker is NOT already listening on TCP port, looking for docker under `PID/Program name`
+# -t: TCP
+# -l: listening
+# -p: program
+netstat -tlp
+
+# Stop docker
+sudo service docker stop
+
+# Check IP address of base VM
+# Look for `eth0` -> `inet addr`
+ifconfig -a
+
+# Start docker on base VM IP address
+# -H: set network address to listen on (port 2375 is standard for docker)
+# -d: run as a daemon
+# &: run in background
+docker -H 10.0.2.15:2375 -d &
+
+# Tell docker client to connect over TCP
+export DOCKER_HOST="tcp://10.0.2.15:2375"
+
+# To bind docker to BOTH the local unix socket AND the network TCP port:
+docker -H unix:///var/run/docker.sock -H 10.0.2.15:2375 -d &
+```
