@@ -196,4 +196,27 @@ ls -l /var/lib/docker/aufs/diff
 
 # Start a docker container
 docker start {container_id}
+
+# Pull image from [Docker Hub](docker.hub.com)
+# Pull latest (default) image for (ex.) fedora
+docker pull {image_name}
+# Pull all images
+docker pull -a {image_name}
+
+# Check local images available (already pulled to local)
+docker images {image_name}
+
+# Pulled images stored under /var/lib/docker/{storage_driver}
+ls -l /var/lib/docker/aufs
+
+# Run a docker image, and launch it into a container
+docker run -it {image_name} {process_to_run}
+docker run -it ubuntu /bin/bash
+
+# Re-start an existing container
+docker start {container_id}
+
+# Connect to container already running
+docker attach {container_id}
+
 ```
