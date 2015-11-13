@@ -220,3 +220,20 @@ docker start {container_id}
 docker attach {container_id}
 
 ```
+
+
+# How Docker Images Work
+
+Docker `images` have 3 layers, each composed of a separate image:
+
+- [sometimes, there is a `bootfs` layer that is only present during launch]
+- Base Image (ex. rootfs, Ubuntu 14.04 OS)
+- Layer 1 (ex. nginx app)
+- Layer 2 (ex. updates, patches)
+
+The 3 layers are combined into a single view of an image using `union mounts`.  Each layer is an image itself, and can have overlapping file system configs.  When union mount operates, it merges these 3 layers into 1, and any conflicts will have the highest layer take precedence.
+
+All 3 layers are mounted as `read only`.  Only the next layer above will be `read/write` in the container.
+Write operates on `copy on write` behaviour.  Since only the top layer is R/W, if the file exists in a lower layer, it must be copied to the top, then edited.
+
+
