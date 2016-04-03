@@ -5,10 +5,9 @@
 ### find()
 
 ```shell
-# Call format
-Model.find(id, [fields], [options], [callback]);
+Call format: Model.find(id, [fields], [options], [callback]);
 
-# EXAMPLES
+EXAMPLES
 # Find all: with deferred execution
 var query = People.find();
 query.exec(function(err, results) { ... } );
@@ -31,7 +30,7 @@ People.find( { firstName : 'Steve' }, '-middleName', function(err, results) { ..
 ### findOne()
 
 ```shell
-# EXAMPLES
+EXAMPLES
 # find one: where 'firstName' === 'Steve'
 People.findOne( { firstName : 'Steve' } );
 ```
@@ -62,7 +61,7 @@ People.find( { age: { $gte: 18 } }, function (err, results) { ... };
 ### where()
 
 ```shell
-# Call format: Model.where(path, [val]) -- path: name of document field to query on
+Call format: Model.where(path, [val]) -- path: name of document field to query on
 
 # Find all people with age >= 18 and < 30 & city === 'Toronto'
 # NOTICE: does NOT use $ on comparators here, as it does if query provided in document form
@@ -77,7 +76,7 @@ People.where('age').gte(18).lt(30)
 ### update()
 
 ```shell
-# Call format: Model.update(conditions, update, [options], [callback]);
+Call format: Model.update(conditions, update, [options], [callback]);
 
 # Update hair color of everyone with 'firstName' === 'Steven' to 'blonde'
 People.update( { firstName: 'Steven' }, { hairColor: 'blonde' },
@@ -87,17 +86,17 @@ People.update( { firstName: 'Steven' }, { hairColor: 'blonde' },
 update() OPTIONS:
 
 ```shell
-# safe [=true]: safe mode -- default to value set in schema
-# upsert [=false]: create document if it does not match
-# multi [=false]: determines if multiple documents should be updated
-# strict: override the strict option for this update
-# overwrite [=false]: disables the update-only mode to allow for overwrite of document
+safe [=true]: safe mode -- default to value set in schema
+upsert [=false]: create document if it does not match
+multi [=false]: determines if multiple documents should be updated
+strict: override the strict option for this update
+overwrite [=false]: disables the update-only mode to allow for overwrite of document
 ```
 
 ### remove()
 
 ```shell
-# Call format: Model.remove(conditions, [callback])
+Call format: Model.remove(conditions, [callback])
 
 # Remove all entries created on Oct 31 2015
 var removeDate = new Date(2015, 10, 31);
@@ -107,19 +106,19 @@ People.remove( { createdOn: removeDate }, function(err) { ... } );
 ### findByIdAndUpdate()
 
 ```shell
-# Call format: Model.findByIdAndUpdate(id, update, [options], [callback]);
+Call format: Model.findByIdAndUpdate(id, update, [options], [callback]);
 
 # OPTIONS
-# new [=true]: return modified document instead of original
-# upsert [=false]: create document if does not match
-# select: specify the document fields to return
+new [=true]: return modified document instead of original
+upsert [=false]: create document if does not match
+select: specify the document fields to return
 ```
 
 ### findByIdAndRemove()
 
 ```shell
-# Call format: Model.findByIdAndRemove(id, [options], [callback]);
+Call format: Model.findByIdAndRemove(id, [options], [callback]);
 
 # OPTIONS
-# select: specify the document fields to return in raw mongoDB results
+select: specify the document fields to return in raw mongoDB results
 ```
