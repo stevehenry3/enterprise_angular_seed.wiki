@@ -41,11 +41,11 @@ db.<collection_name>.find()
 
 # Insert document into collection
 db.<collection_name>.insert( { <document> } );
-
+```
 
 # Backup & Restore
 
-Explanation of steps [here](http://www.thegeekstuff.com/2013/09/mongodump-mongorestore/) and [MongoDB docs](https://docs.mongodb.org/manual/reference/program/mongodump/).
+MongoDB docs on [mongodump & mongorestore](https://docs.mongodb.org/manual/reference/program/mongodump/).
 
 BACKUP: mongodump
 
