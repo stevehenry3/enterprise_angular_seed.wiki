@@ -122,3 +122,13 @@ Call format: Model.findByIdAndRemove(id, [options], [callback]);
 # OPTIONS
 select: specify the document fields to return in raw mongoDB results
 ```
+
+### Query Helpers: sort(), limit()
+
+```shell
+# sort(), limit()
+People.find()
+      .sort( { firstName: 'desc' } )
+      .limit(10)
+      .exec(function(err, results) { ... });
+```
