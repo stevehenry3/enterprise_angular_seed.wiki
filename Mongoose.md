@@ -70,3 +70,56 @@ People.where('age').gte(18).lt(30)
       .where('city').in('Toronto')
       .exec(function(err, result) { ... });
 ```
+
+
+## Updating/Remove Documents
+
+### update()
+
+```shell
+# Call format: Model.update(conditions, update, [options], [callback]);
+
+# Update hair color of everyone with 'firstName' === 'Steven' to 'blonde'
+People.update( { firstName: 'Steven' }, { hairColor: 'blonde' },
+               function(err, numAffected, rawResponse) { ... } );
+```
+
+update() OPTIONS:
+
+```shell
+# safe [=true]: safe mode -- default to value set in schema
+# upsert [=false]: create document if it does not match
+# multi [=false]: determines if multiple documents should be updated
+# strict: override the strict option for this update
+# overwrite [=false]: disables the update-only mode to allow for overwrite of document
+```
+
+### remove()
+
+```shell
+# Call format: Model.remove(conditions, [callback])
+
+# Remove all entries created on Oct 31 2015
+var removeDate = new Date(2015, 10, 31);
+People.remove( { createdOn: removeDate }, function(err) { ... } );
+```
+
+### findByIdAndUpdate()
+
+```shell
+# Call format: Model.findByIdAndUpdate(id, update, [options], [callback]);
+
+# OPTIONS
+# new [=true]: return modified document instead of original
+# upsert [=false]: create document if does not match
+# select: specify the document fields to return
+```
+
+### findByIdAndRemove()
+
+```shell
+# Call format: Model.findByIdAndRemove(id, [options], [callback]);
+
+# OPTIONS
+# select: specify the document fields to return in raw mongoDB results
+```
