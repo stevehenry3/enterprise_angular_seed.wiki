@@ -46,7 +46,7 @@ source venv/bin/activate
 deactivate
 ```
 
-### Ruby
+### Ruby on Rails
 
 [Ruby on Mac Install Docs](http://railsapps.github.io/installrubyonrails-mac.html)
 
@@ -78,6 +78,30 @@ gem -v
 
 # Update system gems
 gem update --system
+
+# Create gemset for current stable release of Rails
+rvm use ruby-2.3.1@rails5.0 --create
+
+# Install rails
+gem install rails
+# OR
+gem install rails --version={versionNumber}
+```
+
+# Create Rails Test Project
+
+```
+mkdir myapp
+cd myapp
+rvm use ruby-2.3.1@myapp --ruby-version --create
+gem install rails
+rails new .
+
+# Test that it worked and shows rake tasks
+rake -T
+
+# Test run the server
+rails server
 ```
 
 
