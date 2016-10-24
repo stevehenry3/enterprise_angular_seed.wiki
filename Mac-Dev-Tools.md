@@ -88,7 +88,7 @@ gem install rails
 gem install rails --version={versionNumber}
 ```
 
-# Create Rails Test Project
+### Create Rails Test Project
 
 ```
 mkdir myapp
