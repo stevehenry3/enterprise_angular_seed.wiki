@@ -30,6 +30,7 @@ pip install virtualenv
 ```
 
 To use `virtualenv`:
+[Docs on Python VirtualEnv](http://docs.python-guide.org/en/latest/dev/virtualenvs/)
 ```
 # Change directory to the folder
 # Create new virtual env:
@@ -45,5 +46,37 @@ source venv/bin/activate
 deactivate
 ```
 
-[Docs on Python VirtualEnv](http://docs.python-guide.org/en/latest/dev/virtualenvs/)
+### Ruby
+
+[Ruby on Mac Install Docs](http://railsapps.github.io/installrubyonrails-mac.html)
+
+```
+# Install GPG (encryption and validation for RVM)
+brew install gpg
+
+# Install RVM security key
+command curl -sSL https://rvm.io/mpapis.asc | gpg --import -
+
+# Install Ruby Version Manager (RVM)
+\curl -L https://get.rvm.io | bash -s stable
+
+# To use in already open shell windows (without opening a new one):
+source /Users/{userName}/.rvm/scripts/rvm
+
+# Install latest stable version of RVM
+rvm get stable --autolibs=enable
+
+# Install Ruby
+rvm install ruby-2.3.1
+ruby -v
+
+# Check gem package manager version
+gem -v
+
+# Update system gems
+gem update --system
+``` 
+
+
+
 
