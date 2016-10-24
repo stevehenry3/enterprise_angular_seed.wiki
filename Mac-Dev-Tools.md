@@ -70,13 +70,14 @@ rvm get stable --autolibs=enable
 rvm install ruby-2.3.1
 ruby -v
 
+# Install Ruby docs
+rvm docs generate-ri
+
 # Check gem package manager version
 gem -v
 
 # Update system gems
 gem update --system
-``` 
-
-
+```
 
 
