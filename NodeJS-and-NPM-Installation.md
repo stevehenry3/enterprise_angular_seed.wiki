@@ -21,6 +21,8 @@ Find latest stable NPM version that is packaged with NodeJS download: [NodeJS Do
 # Download latest NodeJS stable using NVM
 nvm install 6.9.1
 # OR (install using [n-1] cores)
+# To find number of cores:
+getconf _NPROCESSORS_ONLN
 nvm install 6.9.1 -z 7
 
 # Install NPM (Node Package Manager) using NVM
