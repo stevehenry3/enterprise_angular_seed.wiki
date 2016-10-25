@@ -104,4 +104,25 @@ rake -T
 rails server
 ```
 
+### Install Java
+
+[JEnv Homepage](http://www.jenv.be/)
+
+```
+# Install `jenv`: Java environment manager (for multiple java installs)
+brew install jenv
+echo 'export PATH="$HOME/.jenv/bin:$PATH"' >> ~/.bash_profile
+echo 'eval "$(jenv init -)"' >> ~/.bash_profile
+
+# See what `Java` versions are available
+brew cask search java
+
+# Install Java (latest - v8)
+brew cask install java
+
+# Verify Installation
+java -version
+```
+
+[StackOverflow for jenv Java Install](http://stackoverflow.com/questions/26252591/mac-os-x-and-multiple-java-versions)
 
