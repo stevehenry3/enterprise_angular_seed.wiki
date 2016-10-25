@@ -82,10 +82,13 @@ gem update --system
 # Create gemset for current stable release of Rails
 rvm use ruby-2.3.1@rails5.0 --create
 
-# Install rails
+# Install Rails
 gem install rails
 # OR
 gem install rails --version={versionNumber}
+
+# Verify Rails install
+rails -v
 ```
 
 ### Create Rails Test Project
