@@ -45,7 +45,7 @@ app.set('view engine', 'html');
 # Set `swig` to be view engine for HTML files.
 # Add these lines after "var app = express();"
 var swig = require('swig');
-app.engine('html', 'swig.renderFile');
+app.engine('html', swig.renderFile);
 
 # Rename view files from `.hjs` to `.html`
 # ie. `error.hjs` -> `error.html`, `index.hjs` -> `index.html`
